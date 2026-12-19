@@ -1,0 +1,6 @@
+__pycache__/
+local/
+results/adapters/
+data/archive/
+DSSC5113_Final_Project
+.env
