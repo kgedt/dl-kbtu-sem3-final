@@ -1,4 +1,10 @@
 time,kind,name,split,setup,rank,seed,field_acc,valid_json,peak_mem_gb,latency_s,train_time_s,trainable_params,final_loss,note
+2026-12-19T01:05:00,train,dev_lora_r8_s0,,lora,8,0,,,,,,,,stopped
+2026-12-19T01:53:46,train,dev_lora_r8_s0,,lora,8,0,,,16.76,,245.0,9232384,0.18,failed
+2026-12-19T02:08:11,eval,dev_lora_r8_s0_val,data/val.jsonl,lora,,0,0.9198,1.0,3.2,6.387,,,,failed
+2026-12-19T02:16:07,eval,dev_fewshot_s0_val,data/val.jsonl,fewshot,,0,0.5522,1.0,3.28,3.489,,,,failed
+2026-12-19T02:22:13,eval,dev_lora_r8_s0_kazsandra,data/kazsandra_real.jsonl,lora,,0,0.0,1.0,3.2,6.962,,,,failed
+2026-12-20T03:27:00,train,lora_r8_s0,,lora,8,0,,,,,,,,stopped
 2026-12-20T03:32:40,train,lora_r8_s0,,lora,8,0,,,16.82,,281.8,9232384,0.2346,data/train.jsonl
 2026-12-20T03:37:37,train,lora_r32_s0,,lora,32,0,,,17.19,,285.0,36929536,0.2283,data/train.jsonl
 2026-12-20T03:50:47,eval,lora_r8_s0_val,data/val.jsonl,lora,,0,0.885,1.0,3.16,2.965,,,,

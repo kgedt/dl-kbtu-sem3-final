@@ -7,12 +7,13 @@ import torch
 from common import ALLOWED, FIELDS, load_jsonl, load_model, log_run, messages, parse, save_jsonl, score
 
 parser = argparse.ArgumentParser()
-parser.add_argument("--name", required=True)
+parser.add_argument("--name", default="demo")
 parser.add_argument("--split", default="data/val.jsonl")
 parser.add_argument("--adapter")
 parser.add_argument("--qlora", action="store_true")
 parser.add_argument("--fewshot", action="store_true")
 parser.add_argument("--seed", type=int, default=0)
+parser.add_argument("--text")
 args = parser.parse_args()
 
 random.seed(args.seed)
@@ -32,16 +33,25 @@ tokenizer, model = load_model(args.qlora, args.adapter)
 model.eval()
 torch.cuda.reset_peak_memory_stats()
 
-preds = []
-for row in rows:
-    prompt = tokenizer.apply_chat_template(messages(row["text"], shots), tokenize=False, add_generation_prompt=True)
+
+def generate(text):
+    prompt = tokenizer.apply_chat_template(messages(text, shots), tokenize=False, add_generation_prompt=True)
     inputs = tokenizer(prompt, return_tensors="pt").to("cuda")
-    start = time.perf_counter()
     with torch.no_grad():
         out = model.generate(**inputs, max_new_tokens=200, do_sample=False)
+    return tokenizer.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
+
+
+if args.text:
+    print(generate(args.text))
+    raise SystemExit
+
+preds = []
+for row in rows:
+    start = time.perf_counter()
+    output = generate(row["text"])
     torch.cuda.synchronize()
     latency = time.perf_counter() - start
-    output = tokenizer.decode(out[0, inputs["input_ids"].shape[1]:], skip_special_tokens=True)
     pred, reply = parse(output)
     preds.append({
         "id": row["id"],
