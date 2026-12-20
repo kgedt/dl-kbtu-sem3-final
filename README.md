@@ -109,14 +109,40 @@ I ran everything on RTX 5070 Ti 16 GB, Python 3.11.9, CUDA 12.8. Versions are in
 
 pip install -r requirements.txt
 
+Rank choice on val:
+
 python src/train.py --name lora_r8_s0 --rank 8 --seed 0
 
-python src/train.py --name qlora_r8_s0 --rank 8 --seed 0 --qlora
-
-python src/eval.py --name fewshot_s0_val --fewshot --seed 0
+python src/train.py --name lora_r32_s0 --rank 32 --seed 0
 
 python src/eval.py --name lora_r8_s0_val --adapter results/adapters/lora_r8_s0
 
-python src/eval.py --name qlora_r8_s0_val --adapter results/adapters/qlora_r8_s0 --qlora
+python src/eval.py --name lora_r32_s0_val --adapter results/adapters/lora_r32_s0
 
-For the test set add --split data/test.jsonl.
+python src/eval.py --name fewshot_s0_val --fewshot --seed 0
+
+Main runs, for seed S in 0, 1, 2 (lora_r32_s0 is already trained above):
+
+python src/train.py --name lora_r32_sS --rank 32 --seed S
+
+python src/train.py --name qlora_r32_sS --rank 32 --seed S --qlora
+
+python src/eval.py --name fewshot_sS_test --fewshot --seed S --split data/test.jsonl
+
+python src/eval.py --name lora_r32_sS_test --adapter results/adapters/lora_r32_sS --seed S --split data/test.jsonl
+
+python src/eval.py --name qlora_r32_sS_test --adapter results/adapters/qlora_r32_sS --qlora --seed S --split data/test.jsonl
+
+Trained adapters are on Hugging Face: https://huggingface.co/kgedt/dl-kbtu-sem3-final-adapters
+
+To get them without training:
+
+hf download kgedt/dl-kbtu-sem3-final-adapters --local-dir results/adapters
+
+Demo on a new complaint:
+
+python src/eval.py --adapter results/adapters/lora_r32_s0 --text "Наушник келгенде бір жағы мүлдем істемейді, ақшамды қайтарыңыздар"
+
+Main table and bootstrap from the saved predictions, no GPU needed:
+
+python src/report.py
