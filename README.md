@@ -1,3 +1,8 @@
+FOR DEMO
+
+```python src/eval.py --adapter results/adapters/lora_r32_s0 --text "Наушник келгенде бір жағы мүлдем істемейді, ақшамды қайтарыңыздар"```
+
+
 Final Project, Option C
 
 Cheapest way to adapt a small LLM for Kazakh and Russian customer complaints.
